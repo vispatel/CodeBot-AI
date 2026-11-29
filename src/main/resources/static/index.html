@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CodeBot AI - Personal AI Assistant</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- LEFT NAVIGATION -->
+    <aside class="navigation">
+
+        <div class="nav-logo">🤖</div>
+
+        <button class="nav-button active"
+                title="New Chat"
+                onclick="location.reload()">
+            ✏️
+        </button>
+
+        <button class="nav-button"
+                title="Java Programming"
+                onclick="selectAssistant('java')">
+            📄
+        </button>
+
+        <button class="nav-button"
+                title="DSA Solver"
+                onclick="selectAssistant('dsa')">
+            👥
+        </button>
+
+        <button class="nav-button"
+                title="Code Generator"
+                onclick="selectAssistant('generator')">
+            📁
+        </button>
+
+        <button class="nav-button"
+                title="Debug Assistant"
+                onclick="selectAssistant('debug')">
+            ⚙️
+        </button>
+
+        <div class="profile">👤</div>
+
+    </aside>
+
+
+    <!-- CHAT HISTORY -->
+    <aside class="sidebar">
+
+        <button class="new-chat"
+                onclick="location.reload()">
+
+            ✚ &nbsp; New Chat
+
+        </button>
+
+        <input
+            class="search"
+            placeholder="🔍 Search chats"
+        >
+
+        <div class="sidebar-heading">
+            CHAT HISTORY
+        </div>
+
+        <div class="history-item"
+             onclick="selectAssistant('java')">
+
+            💻 Java Programming
+
+        </div>
+
+        <div class="history-item"
+             onclick="selectAssistant('dsa')">
+
+            🧠 DSA Practice
+
+        </div>
+
+        <div class="history-item"
+             onclick="selectAssistant('generator')">
+
+            ⚡ Code Generator
+
+        </div>
+
+        <div class="history-item"
+             onclick="selectAssistant('debug')">
+
+            🐞 Debug Assistant
+
+        </div>
+
+        <div class="history-item"
+             onclick="selectAssistant('interview')">
+
+            🎯 Interview Preparation
+
+        </div>
+
+
+        <div class="sidebar-bottom">
+
+            <span class="green-dot"></span>
+
+            Ollama AI Connected
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <h3>
+                CodeBot AI
+                <span>v1.0</span>
+            </h3>
+
+            <div class="model">
+                🟢 Qwen2.5-Coder 7B
+            </div>
+
+        </header>
+
+
+        <!-- CHAT AREA -->
+        <section class="chat-area" id="chatBox">
+
+
+            <!-- WELCOME SCREEN -->
+            <div class="welcome">
+
+                <div class="orb">✦</div>
+
+                <h1>
+                    I'm Your AI Coding Assistant
+                </h1>
+
+                <p>
+                    Welcome to CodeBot AI.
+                    What can I help you build today?
+                </p>
+
+
+                <div class="assistant-title">
+                    YOUR AI ASSISTANTS
+                </div>
+
+
+                <!-- ASSISTANT CARDS -->
+                <div class="assistant-grid">
+
+
+                    <!-- JAVA CODING -->
+                    <div class="assistant-card"
+                         onclick="askSuggestion('java')">
+
+                        <div class="card-icon">
+                            ☕
+                        </div>
+
+                        <div>
+
+                            <h3>Java Coding</h3>
+
+                            <p>
+                                Write Java programs and understand concepts.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CODE GENERATOR -->
+                    <div class="assistant-card"
+                         onclick="askSuggestion('generator')">
+
+                        <div class="card-icon">
+                            ⚡
+                        </div>
+
+                        <div>
+
+                            <h3>Code Generator</h3>
+
+                            <p>
+                                Generate code from your ideas and instructions.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DSA SOLVER -->
+                    <div class="assistant-card"
+                         onclick="askSuggestion('dsa')">
+
+                        <div class="card-icon">
+                            🧠
+                        </div>
+
+                        <div>
+
+                            <h3>DSA Solver</h3>
+
+                            <p>
+                                Learn algorithms and solve coding problems.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DEBUG ASSISTANT -->
+                    <div class="assistant-card"
+                         onclick="askSuggestion('debug')">
+
+                        <div class="card-icon">
+                            🐞
+                        </div>
+
+                        <div>
+
+                            <h3>Debug Assistant</h3>
+
+                            <p>
+                                Understand errors and improve your code.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- INTERVIEW PREPARATION -->
+                    <div class="assistant-card"
+                         onclick="askSuggestion('interview')">
+
+                        <div class="card-icon">
+                            🎯
+                        </div>
+
+                        <div>
+
+                            <h3>Interview Preparation</h3>
+
+                            <p>
+                                Prepare for Java developer interviews.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROMPT AREA -->
+        <footer class="composer">
+
+
+            <div class="prompt-box">
+
+                <textarea
+
+                    id="userInput"
+
+                    placeholder="Ask CodeBot anything... Type your programming question here."
+
+                    rows="2"
+
+                    onkeydown="
+                    if(event.key === 'Enter' && !event.shiftKey) {
+                        event.preventDefault();
+                        sendMessage();
+                    }">
+
+                </textarea>
+
+
+                <div class="prompt-bottom">
+
+
+                    <div class="model-info">
+
+                        🟢 Local AI &nbsp; | &nbsp; Free Model
+
+                    </div>
+
+
+                    <button
+
+                        class="send-button"
+
+                        onclick="sendMessage()"
+
+                        title="Send Message">
+
+                        ➤
+
+                    </button>
+
+
+                </div>
+
+            </div>
+
+
+            <p class="disclaimer">
+
+                CodeBot AI may make mistakes.
+                Always verify generated code.
+
+            </p>
+
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="/script.js" defer></script>
+
+</body>
+</html>
